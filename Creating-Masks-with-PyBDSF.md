@@ -6,7 +6,10 @@ This page outlines how to create masks using the PyBDSF source finder.
 
 ## Image-based Mask
 ### Making the PYBDSF Gaussian Model Image
-* Run PYBDFS's `process_image` to do source finding. 
+* Run PYBDFS's `process_image` to do source finding on your initial image, for example: 
+```
+process_image(filename='initial.image', thresh_isl=10.0, thresh_pix=10.0)
+```
 * Use PYBDFS's `show_fit` to check the quality of the source finding. The Gaussian fits should not include any contributions from spurious emission, e.g., PSF sidelobes. Rerun `process_image` to tune the source finding process. 
 * Run `export_image` to export the Gaussian model: `export_image(filename='gaussianfit.pyg', img_format='casa', img_type='gaus_model')
 * The image _ gaussianfit.pyg_ contains the Gaussian model islands, and is not a suitable CASA mask yet.
@@ -15,6 +18,12 @@ This page outlines how to create masks using the PyBDSF source finder.
 Now you need to convert the image _ gaussianfit.pyg_ into a CASA mask. 
 * Use CASA's image analysis toolbox to make a mask: 
 ```
+ia.open('gaussianfit.pyg')
 ia.calcmask('gaussianfit.pyg > 1e-10', name='gaussianfit.pyg.tmp')
+ia.done()
 ```
-* This has created 
+* This has created a _mask_ `gaussianfit.pyg.tmp` in `gaussianfit.pyg`. 
+* Now we need to create an external mask that can be used as input to CLEAN with the right shape and coordinates. We can This can be done with the CASA tasks `makemask`:
+```
+makemask(mode='copy', inpimage='gaussianfit.pyg.tmp', inpmask='gaussianfit.pyg:gaussianfit.pyg.tmp', output='initial.image:gaussianfit.pyg.tmp')
+```
