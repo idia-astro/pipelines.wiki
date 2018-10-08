@@ -35,4 +35,4 @@ makemask(mode='copy', inpimage='initial.image',
   inpmask='initial.image:gaussianfit.pyg.tmp',
   output='gaussianfit.pyg.mask')
 ```
-Now `gaussianfit.pyg.mask` can be used in CLEAN: `tclean(..., usemask='user', mask='gaussianfit.pyg.mask', ...).
+Now `gaussianfit.pyg.mask` can be used in CLEAN: `tclean(..., usemask='user', mask='gaussianfit.pyg.mask', ...)`.
