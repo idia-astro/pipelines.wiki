@@ -25,5 +25,6 @@ ia.done()
 * This has created a _mask_ `gaussianfit.pyg.tmp` in `gaussianfit.pyg`. 
 * Now we need to create an external mask that can be used as input to CLEAN with the right shape and coordinates. We can This can be done with the CASA tasks `makemask`:
 ```
-makemask(mode='copy', inpimage='gaussianfit.pyg.tmp', inpmask='gaussianfit.pyg:gaussianfit.pyg.tmp', output='initial.image:gaussianfit.pyg.tmp')
+makemask(mode='copy', inpimage='gaussianfit.pyg.tmp', 
+   inpmask='gaussianfit.pyg:gaussianfit.pyg.tmp', output='initial.image:gaussianfit.pyg.tmp')
 ```
