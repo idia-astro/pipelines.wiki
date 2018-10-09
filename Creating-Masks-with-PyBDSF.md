@@ -11,7 +11,10 @@ This page outlines how to create masks using the PyBDSF source finder.
 process_image(filename='I', thresh_isl=10.0, thresh_pix=10.0)
 ```
 * Use PYBDFS's `show_fit` to check the quality of the source finding. The Gaussian fits should not include any contributions from spurious emission, e.g., PSF sidelobes. Rerun `process_image` to tune the source finding process. 
-* Run `export_image` to export the Gaussian model: `export_image(filename='A', img_format='casa', img_type='gaus_model')
+* Run `export_image` to export the Gaussian model: 
+```
+export_image(filename='A', img_format='casa', img_type='gaus_model')
+```
 * The image `A` contains the Gaussian model islands, and is not a suitable CASA mask yet.
 
 ### Converting the PYBDFS Gaussian Model to a CASA Mask
