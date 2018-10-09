@@ -30,8 +30,7 @@ ia.done()
 ```
 makemask(mode='copy', inpimage='A', 
   inpmask='A:A.tmp', 
-  output='I:A.tmp> > 
-***
+  output='I:A.tmp')
 ')
 ```
 * Now this mask can be pulled out as an external image to be used in `TCLEAN`:
