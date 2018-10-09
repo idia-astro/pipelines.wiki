@@ -51,7 +51,7 @@ ia.calcmask('A > 0 || B > 0', name='C')
 ia.done()
 ```
 * This has created a mask in `A` called `C`. You need to be careful to manage any pre-existing masks in `A` to avoid weird unions/combinations. It's good practice to use `makemask` with `mode='list'` to check which masks are in `A`, and to remove them (if needed) using `makemask` with `mode='delete'`.
-* Note that `||` indicates logical _OR_. CASA uses [https://casa.nrao.edu/casadocs-devel/stable/image-analysis/lel-expressions](LEL) expressions to parse logical operations.
+* Note that `||` indicates logical _OR_. CASA uses [LEL Expressions](https://casa.nrao.edu/casadocs-devel/stable/image-analysis/lel-expressions) expressions to parse logical operations.
 * Create a standalone mask `C` using `makemask`:
 ```
 makemask(mode='copy', inpimage='A', inpmask='A:C', output='C')
