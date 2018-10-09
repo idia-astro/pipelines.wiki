@@ -26,7 +26,7 @@ ia.calcmask('A > 1e-10', name='A.tmp')
 ia.done()
 ```
 * This has created a _mask_ `A.tmp` in `A`. 
-* Now we need to match `B` with the coordinates/shape/header of our original image `I`. The mask needs to match the output image metadata exactly. 
+* Now we need to match `A.tmp` with the coordinates/shape/header of our original image `I`. The mask needs to match the output image metadata exactly for it to work with CASA tasks like `TCLEAN`.
 ```
 makemask(mode='copy', inpimage='A', 
   inpmask='A:A.tmp', 
@@ -34,7 +34,7 @@ makemask(mode='copy', inpimage='A',
 ***
 ')
 ```
-* Now this mask can be pulled out as an external image to be used in CLEAN:
+* Now this mask can be pulled out as an external image to be used in `TCLEAN`:
 ```
 makemask(mode='copy', inpimage='I',
   inpmask='I:A.tmp',
