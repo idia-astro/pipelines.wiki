@@ -173,8 +173,8 @@ targetfields = '2'
 Our design allows the user to insert their own script into the pipeline, along with or instead of our own scripts. All scripts are assumed to be in python, with extension `.py`. To insert your own script, either build a config file and edit the `scripts` argument to contain your list of scripts. For each script that is added, three arguments are needed
 
 1. The path to the script
-2. Whether the script is threadsafe (for MPI -- e.g. it uses mpicasa)
-3. The path to the container with which to call the script -- use '' to use the default container
+2. Whether the script is threadsafe (for MPI - e.g. it uses mpicasa)
+3. The path to the container with which to call the script - use ' ' to use the default container
 
 The path to the scripts (and containers) can be an absolute path, a relative path, or in your bash path. If none of these exist, the script (or container) is assumed to be in the calibration scripts directory (`/data/exp_soft/pipelines/cal_scripts/`). Hence simply using `partition.py` will call the partition script in the calibration scripts directory.
 
