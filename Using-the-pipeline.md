@@ -176,9 +176,9 @@ Our design allows the user to insert their own scripts into the pipeline, along 
 
 1. The path to the script
 2. Whether the script is threadsafe (for MPI - e.g. it uses mpicasa)
-3. The path to the container with which to call the script - use ' ' to use the default container
+3. The path to the container with which to call the script - use ' ' for the default container
 
-The path to the scripts (and containers) can be an absolute path, a relative path, or in your bash path. If none of these exist, the script (or container) is assumed to be in the calibration scripts directory (`/data/exp_soft/pipelines/cal_scripts/`). Hence simply using `partition.py` will call the partition script in the calibration scripts directory.
+The path to the scripts (and containers) can be an absolute path, a relative path, or in your bash path. If none of these exist, the script (or container) is assumed to be in the calibration scripts directory (`/data/exp_soft/pipelines/processMeerKAT/pipelines/processMeerKAT/cal_scripts/`). Hence simply using `partition.py` will call the partition script in the calibration scripts directory.
 
 #### Adding scripts to config file
 
@@ -186,7 +186,7 @@ Edit the `scripts` argument in your config file, which must be a list of lists/t
 
 #### Adding scripts via command line
 
-Build a config file pointing to your scripts, each time appending the same three arguments:
+Build a config file pointing to your scripts, each time appending the same three arguments (listed above):
 
 ```processMeerKAT.py -B -C myconfig.txt -S /absolute/path/to/my/script.py False /absolute/path/to/container.simg -S partition.py True '' -S relative/path/to/my/script.py True relative/path/to/container.simg -S flag_round_1.py True '' -S script_in_bash_PATH.py False container_in_bash_path.simg run_setjy.py True ''```
 
