@@ -24,7 +24,7 @@ Process MeerKAT data via CASA measurement set. Version: 1.0
 optional arguments:
   -h, --help            show this help message and exit
   -M path, --MS path    Path to measurement set.
-  -C --config path      Path to config file.
+  -C path --config path Path to config file.
   -N num, --nodes num   Use this number of nodes [default: 15; max: 30].
   -t num, --ntasks-per-node num
                         Use this number of tasks (per node) [default: 8; max:
@@ -172,7 +172,7 @@ You can edit your config file and change the field IDs, such as removing unwante
 
 ## Inserting your own scripts
 
-Our design allows the user to insert their own script into the pipeline, along with or instead of our own scripts. All scripts are assumed to be in python, with extension `.py`. To insert your own script, either build a config file and edit the `scripts` argument to contain your list of scripts. For each script that is added, three arguments are needed
+Our design allows the user to insert their own script into the pipeline, along with or instead of our own scripts. All scripts are assumed to be in python, with extension `.py`. To insert your own script, either build a config file and edit the `scripts` argument to contain your list of scripts, or pass your scripts via command line during building your config file. For each script that is added, three arguments are needed
 
 1. The path to the script
 2. Whether the script is threadsafe (for MPI - e.g. it uses mpicasa)
