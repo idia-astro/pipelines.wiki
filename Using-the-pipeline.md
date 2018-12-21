@@ -172,7 +172,7 @@ You can edit your config file and change the field IDs, such as removing unwante
 
 ## Inserting your own scripts
 
-Our design allows the user to insert their own script into the pipeline, along with or instead of our own scripts. All scripts are assumed to be in python, with extension `.py`. To insert your own script, either build a config file and edit the `scripts` argument to contain your list of scripts, or pass your scripts via command line during building your config file. For each script that is added, three arguments are needed
+Our design allows the user to insert their own scripts into the pipeline, along with or instead of our own scripts. All scripts are assumed to be in python, with extension `.py`. To insert your own scripts, either build a config file and edit the `scripts` argument to contain your list of scripts, or pass your scripts via command line during building your config file. For each script that is added, three arguments are needed
 
 1. The path to the script
 2. Whether the script is threadsafe (for MPI - e.g. it uses mpicasa)
