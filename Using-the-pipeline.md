@@ -15,7 +15,7 @@ which gives
 
 ```
 usage: /data/exp_soft/pipelines/processMeerKAT/processMeerKAT.py
-       [-h] [-M path] [--config path] [-N num] [-t num] [-m num] [-p num]
+       [-h] [-M path] [-C path] [-N num] [-t num] [-p num] [-m num]
        [-S script threadsafe container] [--mpi_wrapper path]
        [--container path] [-c bogus] [-s] [-v] (-B | -R | -V)
 
@@ -24,7 +24,8 @@ Process MeerKAT data via CASA measurement set. Version: 1.0
 optional arguments:
   -h, --help            show this help message and exit
   -M path, --MS path    Path to measurement set.
-  -C path --config path Path to config file.
+  -C path, --config path
+                        Path to config file.
   -N num, --nodes num   Use this number of nodes [default: 15; max: 30].
   -t num, --ntasks-per-node num
                         Use this number of tasks (per node) [default: 8; max:
