@@ -1,7 +1,9 @@
-# Default: MS -> MMS
+## Default: MS -> MMS
 
-# Only Stokes-I
+## Only Stokes-I
 
-# MS -> MMS -> MS
+## Calibrating a Small Subband
 
-# Restarting or Using a Part of the Pipeline
+## MS -> MMS -> MS
+
+## Restarting or Using a Part of the Pipeline
