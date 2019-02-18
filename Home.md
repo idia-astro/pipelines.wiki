@@ -1,6 +1,7 @@
 Welcome to the pipelines wiki!
 
 ### Pages
+- [Release Notes](https://github.com/idia-astro/pipelines/wiki/release-notes)
 - [Using the pipeline](https://github.com/idia-astro/pipelines/wiki/Using-the-pipeline)
 - [DEEP 2 Tutorial](https://github.com/idia-astro/pipelines/wiki/DEEP-2-Tutorial)
 - [Calibration in processMeerKAT](https://github.com/idia-astro/pipelines/wiki/Calibration-in-processMeerKAT)
