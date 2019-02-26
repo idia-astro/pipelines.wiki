@@ -1,6 +1,6 @@
 processMeerKAT implements a CASA based wide-band full Stokes calibration pipeline (in the linear basis). Broadly, the pipeline aims to "do the right thing" and by keeping the steps as general as possible we believe that there should be no need for fine tuning in order to obtain a well calibrated data set. The pipeline is implemented as a series of SLURM `sbatch` scripts that in turn call CASA scripts. The scripts are separated out to make optimal use of MPI, by splitting out sections that can be run in parallel (via `mpicasa` and SLURM) and sections that do not take advantage of parallel architectures.
 
-The logical steps are :
+The logical steps are:
 
 **Input validation** : This script does a few basic data validity checks, that is to verify that the input MS exists, and whether the reference antenna should be calculated internally. If reference antenna calculation is specified, the script iteratively calls the `visstat` task on each antenna, and checks for the antenna with the smallest standard deviation value. During this process, antennas which are outliers to the distribution are identified and listed in the config file for future flagging. If reference antenna calculation is not requested, a simple check is performed to verify that the input reference antenna exists in the MS.
 
