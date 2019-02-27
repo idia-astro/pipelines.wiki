@@ -13,7 +13,7 @@ call CASA scripts. The scripts are separated out to make optimal use of MPI, by
 splitting out sections that can be run in parallel (via `mpicasa` and SLURM) and
 sections that do not take advantage of parallel architectures.
 
-The logical steps are :
+The logical steps are:
 
 **Input validation** : This script performs a few basic validity checks, on the
 default config file, and on the input MS. the existence of the input MS, and the
