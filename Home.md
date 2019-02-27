@@ -1,5 +1,8 @@
 Welcome to the pipelines wiki!
 
+Below are pages detailing various aspects of the processMeerKAT pipeline. Some
+of these pages are also reflected in the [pipelines website](https://idia-pipelines.github.io/docs/processMeerKAT). 
+
 ### Pages
 - [Release Notes](https://github.com/idia-astro/pipelines/wiki/Release-Notes:-V1.0)
 - [Using the pipeline](https://github.com/idia-astro/pipelines/wiki/Using-the-pipeline)
