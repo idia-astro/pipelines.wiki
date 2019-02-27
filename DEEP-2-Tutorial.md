@@ -1,3 +1,10 @@
+---
+layout: default
+title: DEEP 2 Tutorial
+parent: processMeerKAT
+nav_order: 3
+---
+
 # DEEP 2 Tutorial
 
 #### This tutorial walks you through running the various steps of the pipeline for a single DEEP 2 dataset, which is a 16 dish, 4k-mode MeerKAT observation of a random patch of sky, 11 GB in size.
@@ -17,7 +24,7 @@ You should get the following output, with different timestamps
 ```
 2019-01-16 14:28:52,854 INFO: Extracting field IDs from measurement set "/data/projects/deep/1491550051.ms" using CASA.
 2019-01-16 14:28:52,854 DEBUG: Using the following command:
-	 singularity exec /data/exp_soft/pipelines/casameer-5.4.1.xvfb.simg xvfb-run -d casa --nologger --nogui --nologfile -c /data/exp_soft/pipelines/processMeerKAT-jordan/pipelines/processMeerKAT/cal_scripts/get_fields.py -B -M /data/projects/deep/1491550051.ms --config tutorial_config.txt 1>/dev/null
+    singularity exec /data/exp_soft/pipelines/casameer-5.4.1.xvfb.simg xvfb-run -d casa --nologger --nogui --nologfile -c /data/exp_soft/pipelines/processMeerKAT-jordan/pipelines/processMeerKAT/cal_scripts/get_fields.py -B -M /data/projects/deep/1491550051.ms --config tutorial_config.txt 1>/dev/null
 ```
 
 This calls CASA via the default singularity container, without writing log files and suppressing standard out, and runs `get_fields.py`. The purpose of this call is to extract the field IDs corresponding to our different targets. The output statements with `DEBUG` correspond to those output during verbose mode.
@@ -260,10 +267,10 @@ You should see two new files - `1491550051.mms` and `1491550051.mms.flagversions
 Inside this MMS, you will find the same tables and metadata as in a normal MS, but you will also see a `SUBMSS` directory, which should have the following contents.
 
 ```
-1491550051.mms.0000.ms	1491550051.mms.0004.ms	1491550051.mms.0008.ms
-1491550051.mms.0001.ms	1491550051.mms.0005.ms	1491550051.mms.0009.ms
-1491550051.mms.0002.ms	1491550051.mms.0006.ms	1491550051.mms.0010.ms
-1491550051.mms.0003.ms	1491550051.mms.0007.ms	1491550051.mms.0011.ms
+1491550051.mms.0000.ms  1491550051.mms.0004.ms  1491550051.mms.0008.ms
+1491550051.mms.0001.ms  1491550051.mms.0005.ms  1491550051.mms.0009.ms
+1491550051.mms.0002.ms  1491550051.mms.0006.ms  1491550051.mms.0010.ms
+1491550051.mms.0003.ms  1491550051.mms.0007.ms  1491550051.mms.0011.ms
 ```
 
 These are the 12 sub-MSs, partitioned by this observation's 12 scans of the various targets.
@@ -284,8 +291,8 @@ Replace `refant` and `badants` with what was found by `validate_input.py`, and s
 [crosscal]
 refant = 7
 badants = [13, 14, 15]
-	.
-	.
+   .
+   .
 [slurm]
 submit = True
 ```
@@ -435,9 +442,9 @@ IDs+=,$(sbatch -d afterok:$IDs plot_solutions.sbatch | cut -d ' ' -f4)
 #Output message and create jobScripts directory
 echo Submitted sbatch jobs with following IDs: $IDs
 mkdir -p jobScripts
-	.
-	.
-	.
+   .
+   .
+   .
 ```
 
 **Note the first line has been edited to replace `+=,` with `,` and remove `-d afterok:$IDs`, since it should not have any dependencies.**
@@ -481,11 +488,11 @@ This corresponds to the data split out from `1491550051.mms`, for the phase cali
 
 The last script that runs is `plot_solutions.py`, which calls CASA task `plotms` to plot the calibration solutions for the bandpass calibrator and the phase calibrator. This is the reason that `xvfb-run` is called, which runs a virtual X server to make use of the plotting libraries. Your plots should look like the following.
 
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/bpass_chan_amp.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/bpass_chan_phase.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/bpass_real_imag.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/phasecal_time_amp.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/phasecal_time_phase.png|alt=octocat]]
+![bpass_chan_amp](/assets/bpass_chan_amp.png)
+![bpass_chan_phase](/assets/bpass_chan_phase.png)
+![bpass_real_imag](/assets/bpass_real_imag.png)
+![phasecal_time_amp](/assets/phasecal_time_amp.png)
+![phasecal_time_phase](/assets/phasecal_time_phase.png)
 
 **That's it! You have completed the tutorial! Now go forth and do some phenomenal MeerKAT science!**
 
