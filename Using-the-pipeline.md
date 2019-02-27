@@ -1,3 +1,10 @@
+---
+layout: default
+title: Using the Pipeline
+parent: processMeerKAT
+nav_order: 1
+---
+
 ## Introduction
 
 This repository contains scripts for pipeline processing of MeerKAT data. It is a work in progress, and so far, just runs the initial calibration steps.
