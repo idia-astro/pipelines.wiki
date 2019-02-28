@@ -552,7 +552,7 @@ The last script that runs is `plot_solutions.py`, which calls CASA task `plotms`
 
 ### Also see
 
-- [Calibration in processMeerKAT](../Calibration-in-processMeerKAT)
-- [Diagnosing Errors](../Diagnosing-Errors)
-- [Using the pipeline](../Using-the-pipeline)
+- [Calibration in processMeerKAT](Calibration-in-processMeerKAT)
+- [Diagnosing Errors](Diagnosing-Errors)
+- [Using the pipeline](Using-the-pipeline)
 
