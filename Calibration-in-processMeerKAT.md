@@ -7,7 +7,7 @@ nav_order: 2
 processMeerKAT implements a CASA based wide-band full Stokes calibration
 pipeline (in the linear basis). Broadly, the pipeline aims to "do the right
 thing" and by keeping the steps as general as possible we believe that there
-should be no need for fine tuning in order to obtain a well calibrated data set.
+should be no need for fine tuning in order to obtain a well calibrated dataset.
 The pipeline is implemented as a series of SLURM `sbatch` scripts that in turn
 call CASA scripts. The scripts are separated out to make optimal use of MPI, by
 splitting out sections that can be run in parallel (via `mpicasa` and SLURM) and
