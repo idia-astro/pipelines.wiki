@@ -1,6 +1,8 @@
-# List of known SLURM and pipeline issues
+# Diagnosing Errors
 
-This is a list of _potential_ issues that could arise while running the pipeline. We note here that although the pipeline is constructed to have job dependencies, _i.e.,_ if one job fails, all the subsequent jobs are meant to be cancelled, this does not always work. We find that there are several cases where CASA will crash, and SLURM does not recognise that the job has terminated and will continue to execute the other jobs in the pipeline. We suspect that this is due to a difference in error handling between SLURM and CASA. Please keep a watch on the status of your jobs using the `./summary.sh` script, as well as the log files created to make sure that the pipeline is proceeding correctly.
+This is a list of _potential_ issues that could arise while running the pipeline, which are typically associated with runtime errors, which could be due to issues with the cluster (e.g., worker-node failure during your job) or job parameterisation (e.g., underestimating RAM required). 
+
+We note here that although the pipeline is constructed to have job dependencies, _i.e.,_ if one job fails, all the subsequent jobs are meant to be cancelled, this does not always work. We find that there are several cases where CASA will crash, and SLURM does not recognise that the job has terminated and will continue to execute the other jobs in the pipeline. We suspect that this is due to a difference in error handling between SLURM and CASA. Please keep a watch on the status of your jobs using the `./summary.sh` script, as well as the log files created to make sure that the pipeline is proceeding correctly.
 
 ### ORTE error
 
