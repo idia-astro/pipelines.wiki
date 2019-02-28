@@ -2,7 +2,7 @@
 layout: default
 title: DEEP 2 Tutorial
 parent: processMeerKAT
-nav_order: 5
+nav_order: 6
 ---
 
 # DEEP 2 Tutorial
