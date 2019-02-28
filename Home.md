@@ -4,7 +4,7 @@ Below are pages detailing various aspects of the processMeerKAT pipeline. Some
 of these pages are also reflected in the [pipelines website](https://idia-pipelines.github.io/docs/processMeerKAT). 
 
 ### Pages
-- [Release Notes](https://github.com/idia-astro/pipelines/wiki/Release-Notes:-V1.0)
+- [Release Notes](https://github.com/idia-astro/pipelines/wiki/Release-Notes)
 - [Using the pipeline](https://github.com/idia-astro/pipelines/wiki/Using-the-pipeline)
 - [Use Cases](https://github.com/idia-astro/pipelines/wiki/Example-Use-Cases)
 - [SLURM Issues](https://github.com/idia-astro/pipelines/wiki/Possible-Slurm-Issues-and-Errors)
