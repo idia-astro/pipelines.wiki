@@ -33,11 +33,13 @@ Known Issues
 
 * **Field IDs**: The pipeline does not currently support specifying multiple fields for anything other than the targets.
 
+* **Flux scale**: Although the fluxes of the calibrated targets and calibrator sources are typically accurate to within a few percent, we find that there are certain datasets that result in a flux scale that is down by a factor of a few. We are in the process of tracking down the root cause of these issues, and expect to issue a fix in the coming weeks. However if you do happen to notice that the fluxes of one or more of the sources/targets are off (either higher/lower) please report it by creating an issue in the [Github issue tracker]((https://github.com/idia-astro/pipelines/issues).
+
 * **Threads**:
    * We set the number of threads to half the number of scans + 1 (master) + 10%, so that for tasks reading the target or phasecal (since we partition by scans - i.e. the number of sub-MSs = the number of scans), the number of threads is approx the number of sub-MSs being read. For tasks reading only sub-MSs corresponding to other calibrators (e.g. bandpass), many threads will not be used
    * Similarly, we use a single memory value for all threadsafe tasks, and hardcode 100 GB for single thread tasks
 
-* **Empty rows in sub-MSs**: Some tasks complain that no valid data were found in a sub-MS, but generally this doesn’t seem to affect the progress of the calibration/pipeline.
+* **Empty rows in sub-MSs**: Some tasks might complain that no valid data were found in a subMS, but generally this seems to be a "harmless" error, and doesn’t seem to affect the progress of the calibration/pipeline.
 
 * **Exit codes**
    * Issue where some jobs fail in the queue that shouldn’t have, and others don’t fail when they should
