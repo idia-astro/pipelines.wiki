@@ -2,7 +2,7 @@
 layout: default
 title: Example Use Cases
 parent: processMeerKAT
-nav_order: 1
+nav_order: 3
 ---
 
 # Calibration
@@ -43,11 +43,11 @@ This mode is encouraged for users who only want to have quicklook images, or who
 
 When setting `keepmms=False` in your config file, the pipeline will convert your data to MMS as usual, but during running `split`, each of the field IDs specified in your config file will be written in MS format. By default, `quick_tclean.py` will still run, and will make use of multiple CPUs, but not MPI, meaning your imaging will run slower. This mode is encouraged
 
-#### MS only
+#### MS only (single thread processing)
 
-The pipeline can be run on a MS, where the user would have to request 1 node and 1 task per node. In the case, the user would need to skip the `partition.py` script, copy the MS do their working directory, and use this as the input dataset.
+The pipeline can be run on a MS, where the user would have to request 1 node and 1 task per node. In the case, the user would need to skip the `partition.py` script, by removing it from the `scripts` list in the config file, copy the MS do their working directory, and use this as the input dataset.
 
-This mode in generally not encouraged, but may be useful for small datasets (tens of GB - e.g. small bandwidth of several MHz), when using MMS has little to no advantage. In such a case, the user may need to manually run `partition` (e.g. to select a `spw`).
+This mode in generally not encouraged, but may be useful for small datasets (tens of GB - e.g. small bandwidth of several MHz), when using MMS has little to no advantage. In such a case, the user may need to manually run `partition` (e.g. to select a `spw`), and set `createmms=False`. Alternatively, the user can run `split` or `mstransform` to select an `spw`.
 
 # Field IDs
 

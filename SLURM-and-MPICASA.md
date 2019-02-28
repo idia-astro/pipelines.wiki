@@ -1,13 +1,20 @@
+---
+layout: default
+title: SLURM and MPICASA
+parent: processMeerKAT
+nav_order: 7
+---
+
 # Parallel CASA Using SLURM at IDIA
 
 SLURM is a resource and job management system that is available on many clusters. Jobs/tasks are typically submitted to the job management system, and are inserted into a job queue; the job is executed when the requested resources become available. SLURM is currently used with the IDIA cluster. Please consult the Appendix at the bottom of this page on the computing environments available at IDIA, and how to use Singularity containers.
 
-While SLURM Clusters provide the option to request and reserve resources to work in an interactive mode, its preferred to submit jobs to the queue to be run in a non-interactive way. 
+While SLURM Clusters provide the option to request and reserve resources to work in an interactive mode, its preferred to submit jobs to the queue to be run in a non-interactive way.
 
 To run a CASA script in a non-interactive way in the SLURM cluster, you would use the following steps.
 
-1. Write your CASA script. 
-2. Write an associated SBATCH script for your job. 
+1. Write your CASA script.
+2. Write an associated SBATCH script for your job.
 3. Submit the script (i.e., your job) to the queue using `sbatch`.
 
 _**The image below illustrates these different steps.**_
@@ -15,11 +22,11 @@ _**The image below illustrates these different steps.**_
 ![Basic step-by-step guide on to use SLURM and MPICASA to run a CASA Script.](https://d2mxuefqeaa7sj.cloudfront.net/s_EA37BF1003DCBCF5DA97C07EE87BCC9C3B03F3B2E4F25A26C4DD1191504B01C3_1530182750818_Screen+Shot+2018-06-28+at+12.45.22.png)
 
 ## Write your CASA Script
-CASA scripts are written in Python. An entire pipeline can be written in such a script, that includes flagging, initial calibration and imaging. 
+CASA scripts are written in Python. An entire pipeline can be written in such a script, that includes flagging, initial calibration and imaging.
 
-It is important to note that different CASA tasks use different schemes for parallelism, when writing your script. For example, `flagdata` parallelises by scan and is thus RAM intensive; `tclean` parallelises by frequency and is thus CPU intensive. 
+It is important to note that different CASA tasks use different schemes for parallelism, when writing your script. For example, `flagdata` parallelises by scan and is thus RAM intensive; `tclean` parallelises by frequency and is thus CPU intensive.
 
-Therefore, a single script that includes flagging and imaging could have sub-optimal usage of a cluster resources for some tasks, and optimal usage for others. Keep this in mind when writing your script. 
+Therefore, a single script that includes flagging and imaging could have sub-optimal usage of a cluster resources for some tasks, and optimal usage for others. Keep this in mind when writing your script.
 
 
     vis = 'blah'
@@ -28,7 +35,7 @@ Therefore, a single script that includes flagging and imaging could have sub-opt
     casatask(vis=vis,
       var1=var1,
       var2=var2)
-      
+
     casatask2(vis=vis)
 
 ## Write your SBATCH Script
@@ -48,17 +55,17 @@ Here’s an example of an SBATCH script that submits a TCLEAN job:
     #Run the application:
     /data/users/frank/casa-cluster/casa-prerelease-5.3.0-115.el7/bin/mpicasa /usr/bin/singularity exec ~/casameer.simg  "casa" --nologger --log2term --nogui -c tclean.py
 
-Please consult our documentation/wiki pages for more details on how software and containers are used on the IDIA Cloud. 
+Please consult our documentation/wiki pages for more details on how software and containers are used on the IDIA Cloud.
 
 There are a few important SBATCH parameters to define:
 
-- `--nodes` or `-N` specifies the node count, i.e., the nodes requested for the job. 
+- `--nodes` or `-N` specifies the node count, i.e., the nodes requested for the job.
 - `--tasks-per-node` specifies the number of parallel tasks to execute on each node.
-- `--mode` or `-m` specifies the mode in which the tasks are distributed to each node. 
-  - This parameter is useful for scripts that include flagging. Since flagging is parallelised by scan, the first node(s) could run out of RAM for a particular flagging job. This would lead to SLURM killing the offending task(s), hence killing the main job. 
+- `--mode` or `-m` specifies the mode in which the tasks are distributed to each node.
+  - This parameter is useful for scripts that include flagging. Since flagging is parallelised by scan, the first node(s) could run out of RAM for a particular flagging job. This would lead to SLURM killing the offending task(s), hence killing the main job.
   - There are two distribution modes that can be used to solve this problem. `plane=X` distributes X jobs at a time, in a round-robin fashion across nodes. The `cyclic` mode distributes single tasks at a time in a round-robin fashion across nodes.
   - `plane=X` or `cyclic` modes are useful for jobs that are RAM limited, i.e., when you need to use the aggregated RAM that’s in the total pool requested.
-- The `-J`, `-o` and `-e` parameters 
+- The `-J`, `-o` and `-e` parameters
 
 ### More about SLURM
 [SLURM](https://slurm.schedmd.com/overview.html) is a workload manager that will distribute jobs across a specified cluster environment. It understands how to control an MPI-aware job via `mpirun` and hence also via `mpicasa`. In principle this means that SLURM should be able to schedule and manage a CASA job that is running across a cluster.

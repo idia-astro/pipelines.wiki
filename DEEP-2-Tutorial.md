@@ -1,3 +1,10 @@
+---
+layout: default
+title: DEEP 2 Tutorial
+parent: processMeerKAT
+nav_order: 5
+---
+
 # DEEP 2 Tutorial
 
 #### This tutorial walks you through running the various steps of the pipeline for a single DEEP 2 dataset, which is a 16 dish, 4k-mode MeerKAT observation of a random patch of sky, 11 GB in size.
@@ -153,7 +160,8 @@ You will see something similar to the following, with other people's jobs mixed 
 
 ```
   JOBID PARTITION     NAME     USER ST       TIME  NODES NODELIST(REASON)
-1097914      Main validate jcollier  R       0:13      1 slwrk-008```
+1097914      Main validate jcollier  R       0:13      1 slwrk-008
+```
 
 We can see the job with name `validate` was submitted to SLURM worker node 8, amongst a number of jobs in the main partition, the JupyterSpawner partition, and possible other partitions. Your job may list `(Priority)`, which means it is too low a priority to be run at this point, or `(Resources)`, which means it is waiting for resources to be made available.
 
@@ -178,7 +186,6 @@ We can see the job with name `validate` was submitted to SLURM worker node 8, am
 export OMP_NUM_THREADS=1
 
 /data/exp_soft/pipelines/casa-prerelease-5.3.0-115.el7/bin/mpicasa singularity exec /data/exp_soft/pipelines/casameer-5.4.1.xvfb.simg  casa --nologger --nogui --logfile logs/partition-${SLURM_JOB_ID}.casa -c /data/exp_soft/pipelines/master/processMeerKAT/cal_scripts/partition.py --config .config.tmp
-
 ```
 
 Here we see the same default SLURM parameters for threadsafe tasks, as discussed in section 3. We now use mpicasa as the mpi wrapper, since we are calling a threadsafe script `partition.py`, which calls CASA task `partition`, which partitions the data into several sub measurement sets (sub-MSs - see [section 14 below](#View-the-contents-of-1491550051.mms)) and selects only frequencies specified by your spectral window with parameter `spw` in your config file.
@@ -300,7 +307,8 @@ ant median rms
 12  10.55   270.40
 13  13.38   396.25
 14  13.66   434.22
-15  243.71   569.51```
+15  243.71   569.51
+```
 
 ##### 14. View `.config.tmp`
 
@@ -373,56 +381,53 @@ This script simply calls `sacct` for all jobs submitted within this pipeline run
 Those `PENDING` are the jobs with dependencies. Once this pipeline run has completed, `./summary.sh` should give output similar to the following.
 
 
-**### NOTE: THE REST OF THIS IS INCOMPLETE ###**
-
-
 ```
-       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
------------- ---------- ---------- ---------- ---------- ---------- --------
-10983        flag_roun+       Main b03-pipel+        120  COMPLETED      0:0
-10983.batch       batch            b03-pipel+          8  COMPLETED      0:0
-10983.0           orted            b03-pipel+         14  COMPLETED      0:0
-10984         run_setjy       Main b03-pipel+        120  COMPLETED      0:0
-10984.batch       batch            b03-pipel+          8  COMPLETED      0:0
-10984.0           orted            b03-pipel+         14  COMPLETED      0:0
-10985        parallel_+       Main b03-pipel+          1  COMPLETED      0:0
-10985.batch       batch            b03-pipel+          1  COMPLETED      0:0
-10985.0      singulari+            b03-pipel+          1  COMPLETED      0:0
-10986        parallel_+       Main b03-pipel+        120  COMPLETED      0:0
-10986.batch       batch            b03-pipel+          8  COMPLETED      0:0
-10986.0           orted            b03-pipel+         14  COMPLETED      0:0
+          JobID         JobName  Partition    Elapsed NNodes NTasks NCPUS  MaxDiskRead MaxDiskWrite             NodeList   TotalCPU      State ExitCode
+--------------- --------------- ---------- ---------- ------ ------ ----- ------------ ------------ -------------------- ---------- ---------- --------
+1097927         flag_round_1          Main   00:08:25      2            8                                slwrk-[060-061]  11:04.530  COMPLETED      0:0
+1097927.batch   batch                        00:08:25      1      1     4       11759M        2971M            slwrk-060  04:46.830  COMPLETED      0:0
+1097927.0       orted                        00:08:25      1      1     1       14493M        1084M            slwrk-061  06:17.699  COMPLETED      0:0
+1097928         setjy                 Main   00:06:18      2            8                                slwrk-[060-061]  03:21.451  COMPLETED      0:0
+1097928.batch   batch                        00:06:18      1      1     4       24722M       24575M            slwrk-060  02:23.206  COMPLETED      0:0
+1097928.0       orted                        00:06:17      1      1     1        5779M        5655M            slwrk-061  00:58.245  COMPLETED      0:0
+1097929         xx_yy_solve           Main   00:03:28      1            1                                      slwrk-066  01:59.767  COMPLETED      0:0
+1097929.batch   batch                        00:03:28      1      1     1        0.22M        0.18M            slwrk-066  00:00.068  COMPLETED      0:0
+1097929.0       singularity                  00:03:28      1      1     1       10275M           5M            slwrk-066  01:59.699  COMPLETED      0:0
+1097930         xx_yy_apply           Main   00:06:30      2            8                                slwrk-[060-061]  03:32.520  COMPLETED      0:0
+1097930.batch   batch                        00:06:30      1      1     4        8237M        4228M            slwrk-060  01:29.291  COMPLETED      0:0
+1097930.0       orted                        00:06:29      1      1     1       13386M        6554M            slwrk-061  02:03.228  COMPLETED      0:0
 ```
 
 ##### 18. View `caltables` directory
 
-The calibration solution tables have been written to `caltables/1491550051.mms.*`, including `bcal, gcal, fluxscale` and `kcal`, corresponding to the calibration solutions for bandpass, complex gains, flux-scaled complex gains, and delays, respectively.
+The calibration solution tables have been written to `caltables/1491550051.*`, including `bcal, gcal, fluxscale` and `kcal`, corresponding to the calibration solutions for bandpass, complex gains, flux-scaled complex gains, and delays, respectively.
 
 ##### 19. Run `./displayTimes.sh`
 
-You should see output similar to the following, which shows this run took 22 minutes to complete, the longest of which was flagging for 8.5 minutes.
+You should see output similar to the following, which shows this run took 24 minutes to complete, the longest of which was flagging for 8.5 minutes.
 
 ```
-logs/flag_round_1-10983.casa
-2019-01-16 15:21:55
-2019-01-16 15:30:30
-logs/run_setjy-10984.casa
-2019-01-16 15:31:12
-2019-01-16 15:36:07
-logs/parallel_cal-10985.casa
-2019-01-16 15:36:34
-2019-01-16 15:39:51
-logs/parallel_cal_apply-10986.casa
-2019-01-16 15:40:28
-2019-01-16 15:43:52
+logs/flag_round_1-1097927.casa
+2019-02-28 01:32:37
+2019-02-28 01:40:32
+logs/setjy-1097928.casa
+2019-02-28 01:41:02
+2019-02-28 01:46:49
+logs/xx_yy_solve-1097929.casa
+2019-02-28 01:47:15
+2019-02-28 01:50:22
+logs/xx_yy_apply-1097930.casa
+2019-02-28 01:50:47
+2019-02-28 01:56:49
 ```
 
 ##### 20. Run `./findErrors.sh`
 
 ```
-logs/flag_round_1-10983.out
-logs/run_setjy-10984.out
-logs/parallel_cal-10985.out
-logs/parallel_cal_apply-10986.out
+logs/flag_round_1-1097927.out
+logs/setjy-1097928.out
+logs/xx_yy_solve-1097929.out
+logs/xx_yy_apply-1097930.out
 *** Error *** Error in data selection specification: MSSelectionNullSelection : The selected table has zero rows.
 (The same error repeated another 23 times)
 ```
@@ -431,44 +436,53 @@ This error likely corresponds to empty sub-MS(s) with data completely flagged ou
 
 ##### 21. Rebuild your config file without verbose mode
 
-`processMeerKAT.py -B -C tutorial_config.txt -M /data/projects/deep/1491550051.ms`
+`processMeerKAT.py -B -C tutorial_config.txt -M 1491550051.mms`
 
-This way we reset the list of scripts in our config file, and set `verbose=False` and `submit=False`. We will manually remove the scripts we already ran in step 23, so leave the `scripts` parameter as is.
+This way we reset the list of scripts in our config file, and set `verbose=False` and `submit=False`. We will manually remove the scripts we already ran in step [[23|#Run-the-pipeline-using-your-updated-config-file]], so leave the `scripts` parameter as is.
 
 ##### 22. Edit your config file
 
-Edit `tutorial_config.txt` to update the reference antenna to what `validate_input.py` found as the best reference antenna. If you've forgotten that was, view it in `jobScripts/tutorial_config_*.txt` (antenna 7). We don't need to update `badants` as only `flag_round_1.py` uses this parameter, which we will not be running.
+Edit `tutorial_config.txt` to update the reference antenna to what `calc_refant.py` found as the best reference antenna. If you've forgotten that was, view it in `jobScripts/tutorial_config_*.txt` (antenna 7). We don't need to update `badants` as only `flag_round_1.py` uses this parameter, which we will not be running.
 
 ##### 23. Run the pipeline using your updated config file
 
 `processMeerKAT.py -R -C tutorial_config.txt`
 
-Since we have set `verbose=False`, you should now see simplified output like the following:
+Since we have set `verbose=False` and `submit=False`, the pipeline will not yet run, and you should see simplified output like the following:
 
-`2019-01-16 20:30:00,180 INFO: Master script "submit_pipeline.sh" written, but will not run.`
+```
+2019-02-28 11:47:20,011 WARNING: Changing [slurm] section in your config will have no effect unless you [-R --run] again
+2019-01-16 20:30:00,180 INFO: Master script "submit_pipeline.sh" written, but will not run.
+```
 
 ##### 24. Edit `submit_pipeline.sh`
 
 You will see in `submit_pipeline.sh` that each sbatch job is submitted on its own line, and that the job ID is extracted. Remove everything from `#validate_input.sbatch` to one line before `#flag_round_2.sbatch`, so it looks like the following
 
 ```
+#!/bin/bash
+cp tutorial_config.txt .config.tmp
+
 #flag_round_2.sbatch
 IDs=$(sbatch flag_round_2.sbatch | cut -d ' ' -f4)
 
-#run_setjy.sbatch
-IDs+=,$(sbatch -d afterok:$IDs run_setjy.sbatch | cut -d ' ' -f4)
+#setjy.sbatch
+IDs+=,$(sbatch -d afterok:$IDs --kill-on-invalid-dep=yes setjy.sbatch | cut -d ' ' -f4)
 
-#cross_cal.sbatch
-IDs+=,$(sbatch -d afterok:$IDs cross_cal.sbatch | cut -d ' ' -f4)
+#xy_yx_solve.sbatch
+IDs+=,$(sbatch -d afterok:$IDs --kill-on-invalid-dep=yes xy_yx_solve.sbatch | cut -d ' ' -f4)
 
-#cross_cal_apply.sbatch
-IDs+=,$(sbatch -d afterok:$IDs cross_cal_apply.sbatch | cut -d ' ' -f4)
+#xy_yx_apply.sbatch
+IDs+=,$(sbatch -d afterok:$IDs --kill-on-invalid-dep=yes xy_yx_apply.sbatch | cut -d ' ' -f4)
 
 #split.sbatch
-IDs+=,$(sbatch -d afterok:$IDs split.sbatch | cut -d ' ' -f4)
+IDs+=,$(sbatch -d afterok:$IDs --kill-on-invalid-dep=yes split.sbatch | cut -d ' ' -f4)
+
+#quick_tclean.sbatch
+IDs+=,$(sbatch -d afterok:$IDs --kill-on-invalid-dep=yes quick_tclean.sbatch | cut -d ' ' -f4)
 
 #plot_solutions.sbatch
-IDs+=,$(sbatch -d afterok:$IDs plot_solutions.sbatch | cut -d ' ' -f4)
+IDs+=,$(sbatch -d afterok:$IDs --kill-on-invalid-dep=yes plot_solutions.sbatch | cut -d ' ' -f4)
 
 #Output message and create jobScripts directory
 echo Submitted sbatch jobs with following IDs: $IDs
@@ -478,58 +492,67 @@ mkdir -p jobScripts
 	.
 ```
 
-**Note the first line has been edited to replace `+=,` with `,` and remove `-d afterok:$IDs`, since it should not have any dependencies.**
+**Note the first line has been edited to replace `+=,` with `=` and remove `-d afterok:$IDs --kill-on-invalid-dep=yes`, since it does not have any dependencies.**
 
 ##### 25. Run `./submit_pipeline.sh`
 
 Again, we see simplified output
 
 ```
-Copying tutorial_config.txt to .config.tmp, and using this to run pipeline.
-Submitted sbatch jobs with following IDs: 11000,11001,11002,11003,11004,11005
+Submitted sbatch jobs with following IDs: 1097948,1097949,1097950,1097951,1097952,1097953,1097954
+Run killJobs.sh to kill all the jobs.
+Run summary.sh to view the progress.
+Run findErrors.sh to find errors (after pipeline has run).
+Run displayTimes.sh to display start and end timestamps (after pipeline has run).
 ```
 
 These job IDs comprise the new pipeline run we've just launched. So now `./summary.sh` will display `sacct` for the new job IDs, similar to the following:
 
 ```
-       JobID    JobName  Partition    Account  AllocCPUS      State ExitCode
------------- ---------- ---------- ---------- ---------- ---------- --------
-11000        flag_roun+       Main b03-pipel+        120    RUNNING      0:0
-11000.0           orted            b03-pipel+         14    RUNNING      0:0
-11001         run_setjy       Main b03-pipel+        120    PENDING      0:0
-11002         cross_cal       Main b03-pipel+          1    PENDING      0:0
-11003        cross_cal+       Main b03-pipel+        120    PENDING      0:0
-11004             split       Main b03-pipel+        120    PENDING      0:0
-11005        plot_solu+       Main b03-pipel+          1    PENDING      0:0
+          JobID         JobName  Partition    Elapsed NNodes NTasks NCPUS  MaxDiskRead MaxDiskWrite             NodeList   TotalCPU      State ExitCode
+--------------- --------------- ---------- ---------- ------ ------ ----- ------------ ------------ -------------------- ---------- ---------- --------
+1097948         flag_round_2          Main   00:01:49      2            8                                slwrk-[013,020]   00:00:00    RUNNING      0:0
+1097948.0       orted                        00:01:45      1      1     1                                      slwrk-020   00:00:00    RUNNING      0:0
+1097949         setjy                 Main   00:00:00      2            8                                  None assigned   00:00:00    PENDING      0:0
+1097950         xy_yx_solve           Main   00:00:00      1            1                                  None assigned   00:00:00    PENDING      0:0
+1097951         xy_yx_apply           Main   00:00:00      2            8                                  None assigned   00:00:00    PENDING      0:0
+1097952         split                 Main   00:00:00      2            8                                  None assigned   00:00:00    PENDING      0:0
+1097953         quick_tclean          Main   00:00:00      2           64                                  None assigned   00:00:00    PENDING      0:0
+1097954         plot_solutions        Main   00:00:00      1            1                                  None assigned   00:00:00    PENDING      0:0
 ```
 
-The other 3 job script will also correspond to these 6 new job IDs. After this pipeline run has completed, viewing the output of `./displayTimes.sh` shows this run took XX minutes.
+The 4 new ancillary (bash) jobScripts will also correspond to these 7 new job IDs. After this pipeline run has completed, viewing the output of `./displayTimes.sh` shows this run took XX minutes.
 
 If you want to see the output from the job scripts referring to the old pipeline runs, don't worry, they're still in the `jobScripts` directory with an older timestamp in the filename. Only the symlink in your working directory has been updated.
 
-These new tasks follow the second step of a two step calibration process that is summarised on our wiki page [here](https://github.com/idia-astro/pipelines/wiki/Calibration-in-processMeerKAT).
+These new tasks follow the second step of a two step calibration process that is summarised on [[this page|Calibration-in-processMeerKAT]].
 
 After `split.py` has run, you will see three new files
 
 `1491550051.0252-712.mms 1491550051.0408-65.mms 1491550051.DEEP_2_off.mms`
 
-This corresponds to the data split out from `1491550051.mms`, for the phase calibrators (field IDs 1 and 2), and the science target (field ID 3). You can now go ahead and image these with `tclean`.
+This corresponds to the data split out from `1491550051.mms`, for the bandpass/flux calibrator (`0408-65`), the phase calibrator (`0252-712`), and the science target (`DEEP_2_off`).
 
-##### 26. View the figures in `plots` directory
+##### 26. View the images in the `images` directory
+
+`quick_tclean.py` creates quicklook images (i.e. with no selfcal, w-projection, threadholding, no-multiscale, etc) with robust weighting 0, for all fields specified in the config file, creating 512x512 images of the calibrator fields, and 2048x2048 images of the target field(s), both with 2 arcsec pixel sizes. For data with > 100 MHz bandwidth, two taylor terms are used, otherwise the 'clark' deconvolver is used.
+
+
+##### 27. View the figures in `plots` directory
 
 The last script that runs is `plot_solutions.py`, which calls CASA task `plotms` to plot the calibration solutions for the bandpass calibrator and the phase calibrator. This is the reason that `xvfb-run` is called, which runs a virtual X server to make use of the plotting libraries. Your plots should look like the following.
 
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/bpass_chan_amp.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/bpass_chan_phase.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/bpass_real_imag.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/phasecal_time_amp.png|alt=octocat]]
-[[https://github.com/idia-astro/pipelines/blob/jordan-dev/plots/phasecal_time_phase.png|alt=octocat]]
+![bpass_chan_amp](/assets/bpass_chan_amp.png)
+![bpass_chan_phase](/assets/bpass_chan_phase.png)
+![bpass_real_imag](/assets/bpass_real_imag.png)
+![phasecal_time_amp](/assets/phasecal_time_amp.png)
+![phasecal_time_phase](/assets/phasecal_time_phase.png)
 
 **That's it! You have completed the tutorial! Now go forth and do some phenomenal MeerKAT science!**
 
 ### Also see
 
-- [Calibration in processMeerKAT](https://github.com/idia-astro/pipelines/wiki/Calibration-in-processMeerKAT)
-- [SLURM and MPICASA](https://github.com/idia-astro/pipelines/wiki/SLURM-and-MPICASA)
-- [Using the pipeline](https://github.com/idia-astro/pipelines/wiki/Using-the-pipeline)
+- [Calibration in processMeerKAT](../Calibration-in-processMeerKAT)
+- [Diagnosing Errors](../Diagnosing-Errors)
+- [Using the pipeline](../Using-the-pipeline)
 

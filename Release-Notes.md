@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Release Notes V1.0
+title: Release Notes
 parent: processMeerKAT
 nav_order: 1
 ---
