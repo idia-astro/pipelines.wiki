@@ -5,7 +5,7 @@ parent: processMeerKAT
 nav_order: 2
 ---
 
-![processMeerKAT flowchart](/assets/processMeerKAT.png)
+[[/assets/processMeerKAT.png]]
 
 processMeerKAT implements a CASA based wide-band full Stokes calibration
 pipeline (in the linear basis). Broadly, the pipeline aims to "do the right
