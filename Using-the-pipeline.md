@@ -173,7 +173,7 @@ As previously stated, to build a config file, run
 
 ```processMeerKAT.py -B -C myconfig.txt -M mydata.ms```
 
-This calls CASA and adds a `[data]` section to your config file, which points to your MS, and a `[fields]` section, which points to the field IDs you want to process as bandpass, total flux and phase calibrators, and science target(s). Only targets may have multiple fields separated by a comma, and all extra calibrator fields are appended as "targets", to allow for solutions to be applied to them, and images to be made of them (see [release notes](Release-Notes:-V1.0)).
+This calls CASA and adds a `[data]` section to your config file, which points to your MS, and a `[fields]` section, which points to the field IDs you want to process as bandpass, total flux and phase calibrators, and science target(s). Only targets may have multiple fields separated by a comma, and all extra calibrator fields are appended as "targets", to allow for solutions to be applied to them, and images to be made of them (see [[Release-Notes:-V1.0]].
 
 The following is an example of what is appended to the bottom of your config file.
 
