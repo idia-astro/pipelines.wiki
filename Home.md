@@ -8,7 +8,7 @@ Below are pages detailing various aspects of the processMeerKAT pipeline. Some
 of these pages are also reflected in the [pipelines website](https://idia-pipelines.github.io).
 
 ### Pages
-- [Release Notes](https://github.com/idia-astro/pipelines/wiki/Release-Notes)
+- [Release Notes](../Release-Notes)
 - [Using the pipeline](https://github.com/idia-astro/pipelines/wiki/Using-the-pipeline)
 - [Example Use Cases](https://github.com/idia-astro/pipelines/wiki/Example-Use-Cases)
 - [Diagnosing Issues](https://github.com/idia-astro/pipelines/wiki/Diagnosing-Errors)
