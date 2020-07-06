@@ -4,16 +4,8 @@
 
 Welcome to the pipelines wiki!
 
-Below are pages detailing various aspects of the processMeerKAT pipeline. Some
-of these pages are also reflected in the [pipelines website](https://idia-pipelines.github.io).
+Please refer to the [pipelines website](https://idia-pipelines.github.io) for documentation of the processMeerKAT pipeline. Below are some pages detailing other aspects related to the processMeerKAT pipeline.
 
-### Pages
-- [Release Notes](https://github.com/idia-astro/pipelines/wiki/Release-Notes)
-- [Using the pipeline](https://github.com/idia-astro/pipelines/wiki/Using-the-pipeline)
-- [Example Use Cases](https://github.com/idia-astro/pipelines/wiki/Example-Use-Cases)
-- [Diagnosing Issues](https://github.com/idia-astro/pipelines/wiki/Diagnosing-Errors)
-- [DEEP 2 Tutorial](https://github.com/idia-astro/pipelines/wiki/DEEP-2-Tutorial)
-- [Calibration in processMeerKAT](https://github.com/idia-astro/pipelines/wiki/Calibration-in-processMeerKAT)
-- [SLURM and MPICASA](https://github.com/idia-astro/pipelines/wiki/SLURM-and-MPICASA)
+### Additional Pages
 - [Creating Masks with PyBDSF](https://github.com/idia-astro/pipelines/wiki/Creating-Masks-with-PyBDSF)
 - [Effect of WPROJPLANES in CASA's TCLEAN](https://github.com/idia-astro/pipelines/wiki/Effect-of-WPROJPLANES-in-CASA's-TCLEAN)
